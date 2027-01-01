@@ -41,6 +41,7 @@ export default function HeroHome() {
                 <Phone size={18} />
                 Call Now to Book
               </a>
+              {process.env.WEBSITE_INTAKE_ENABLED==="true"&&process.env.VERCEL_ENV==="production"&&<Link href="/request-service" className="inline-flex items-center gap-2 border-2 border-white text-white px-8 py-4 font-heading font-semibold uppercase tracking-wide text-sm hover:bg-white/10">Request Service</Link>}
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 border-2 border-white text-white px-8 py-4 font-heading font-semibold uppercase tracking-wide text-sm hover:bg-white/10 transition-colors"
