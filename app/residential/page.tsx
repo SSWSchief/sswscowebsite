@@ -30,7 +30,7 @@ export default function ResidentialPage() {
       {/* Hero */}
       <section className="relative bg-ssws-navy overflow-hidden py-16">
         <Image
-          src="/images/residential-hero.png"
+          src="/images/redesign/20-yard.webp"
           alt="Silver State Waste Solutions dumpster in residential Las Vegas driveway"
           fill
           className="object-cover object-center opacity-30"
@@ -109,7 +109,7 @@ export default function ResidentialPage() {
             </div>
             <div className="relative h-96 lg:h-[480px] overflow-hidden">
               <Image
-                src="/images/home-renovation.png"
+                src="/images/redesign/20-yard-side.webp"
                 alt="Las Vegas home mid-renovation with open walls and natural light"
                 fill
                 className="object-cover object-center"

@@ -51,7 +51,7 @@ export default function CommercialPage() {
       {/* Hero */}
       <section className="relative bg-ssws-navy overflow-hidden py-16">
         <Image
-          src="/images/construction-site.png"
+          src="/images/redesign/f1-03.webp"
           alt="Silver State Waste Solutions dumpster at Las Vegas construction site"
           fill
           className="object-cover object-center opacity-35"
@@ -149,7 +149,7 @@ export default function CommercialPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="relative h-64 overflow-hidden">
               <Image
-                src="/images/roofing-project.png"
+                src="/images/redesign/40-yard.webp"
                 alt="Roofers tossing shingles into Silver State Waste Solutions dumpster"
                 fill
                 className="object-cover object-center"
@@ -161,7 +161,7 @@ export default function CommercialPage() {
             </div>
             <div className="relative h-64 overflow-hidden">
               <Image
-                src="/images/commercial-cleanout.png"
+                src="/images/redesign/f1-04.webp"
                 alt="Workers loading commercial cleanout debris into Silver State dumpster"
                 fill
                 className="object-cover object-center"

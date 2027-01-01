@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { dumpsters, PRICING } from "@/lib/dumpsters";
 import QuoteForm from "@/components/ui/QuoteForm";
+import {RedesignHeader, RedesignFooter, RedesignMobile} from "./RedesignChrome";
 import "./redesign.css";
 
 const photos = {
@@ -14,7 +15,6 @@ const photos = {
 };
 type Gallery = keyof typeof photos;
 export default function RedesignHome() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [estimateSize, setEstimateSize] = useState<"20"|"40">("40");
   const [estimateType, setEstimateType] = useState<"commercial"|"residential">("commercial");
   const [gallery, setGallery] = useState<Gallery>("f1");
@@ -29,14 +29,7 @@ export default function RedesignHome() {
   function openQuote(kind: "quote"|"contractor") { setQuoteType(kind); setQuoteKey(k=>k+1); quoteDialog.current?.showModal(); }
   const project = photos[gallery];
   return <div className="ssws-demo">
-<header id="top">
- <div className="utility"><div className="shell"><span>LAS VEGAS <b>•</b> HENDERSON <b>•</b> NORTH LAS VEGAS</span><a href="tel:+17027882727">☎ &nbsp; (702) 788-2727</a></div></div>
- <div className="navigation"><div className="shell nav-inner">
-  <Link href="/" className="brand" aria-label="Silver State Waste Solutions home"><span className="brand-mark"><img src="/images/redesign/logo.webp" alt="" /></span><span className="brand-type"><strong>SILVER <em>STATE</em></strong><span>WASTE SOLUTIONS</span></span></Link>
-  <button className="menu" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="navLinks" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>☰</button>
-  <nav id="navLinks" className={menuOpen ? "open" : ""} aria-label="Main" onClick={() => setMenuOpen(false)}><a href="#rentals">Dumpster Rentals</a><a href="#contractors">For Contractors</a><a href="#work">Our Work</a><a href="#about">About</a><Link href="/contact">Contact</Link><button className="btn primary" type="button" onClick={() => openQuote("quote")}>Get a Quote</button></nav>
- </div></div>
-</header>
+<RedesignHeader onQuote={()=>openQuote("quote")}/>
 <main>
 <section className="hero">
  <div className="hero-photo"><img src="/images/redesign/f1-03.webp" alt="Silver State Waste Solutions white roll-off truck carrying dumpster 40001 at the Las Vegas F1 project" /><span className="photo-caption">On site at the Las Vegas F1 project</span></div>
@@ -68,8 +61,8 @@ export default function RedesignHome() {
 <section className="section faq"><div className="shell faq-grid"><div><p className="eyebrow blue">COMMON QUESTIONS</p><h2>Before you book.</h2><p>Still have a question? Our dispatch team can help.</p><button className="btn primary" type="button" onClick={() => openQuote("quote")}>Ask About Your Project</button></div><div className="questions"><details><summary>What is included in the rental?</summary><p>Standard pricing includes delivery, pickup and the listed tonnage and rental period. Fuel/environmental surcharge, applicable tax, and extra days or overweight charges are separate.</p></details><details><summary>What happens when my dumpster is full?</summary><p>Request a swap for an empty dumpster or a final pickup. Dispatch will confirm service availability and applicable pricing.</p></details><details><summary>Can I place a dumpster at a construction site?</summary><p>Yes, subject to safe truck access, suitable placement, materials and availability. Provide the jobsite address and any access instructions when requesting a quote.</p></details><details><summary>Can I load concrete, dirt or other heavy material?</summary><p>Contact dispatch before loading heavy material or restricted items. Container type, weight limits and disposal rules depend on your material.</p></details><details><summary>Do you offer recurring contractor pricing?</summary><p>Yes, request contractor pricing for your project or multiple jobsites. Rates and terms are confirmed with your account contact.</p></details></div></div></section>
 <section className="final-cta"><div className="shell"><div><h2>Ready for the next job?</h2><p>Request service for dispatch confirmation.</p></div><button className="btn primary" type="button" onClick={() => openQuote("quote")}>Request a Quote</button></div></section>
 </main>
-<footer><div className="shell footer-inner"><div className="footer-brand"><strong>SILVER <em>STATE</em></strong><span>WASTE SOLUTIONS</span><p>Built for jobs that don&apos;t stop.</p></div><div><h4>Explore</h4><a href="#rentals">Dumpster Rentals</a><a href="#contractors">Contractor Accounts</a><a href="#work">Our Work</a><Link href="/dumpster-sizes">Dumpster Sizes</Link><Link href="/residential">Residential</Link><Link href="/commercial">Commercial</Link><Link href="/about">About Us</Link><Link href="/contact">Contact</Link></div><div><h4>Get service</h4><Link href="/request-service?kind=delivery">Schedule Delivery</Link><Link href="/request-service?kind=swap">Request a Swap</Link><Link href="/request-service?kind=pickup">Request Pickup</Link></div><div><h4>Contact</h4><a href="tel:+17027882727">(702) 788-2727</a><a href="mailto:info@sswsco.com">info@sswsco.com</a><a href="https://www.facebook.com/SSWSCO" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/silverstatewastesolutions/" target="_blank" rel="noopener">Instagram</a></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Silver State Waste Solutions</span><span>Licensed &amp; insured • Southern Nevada</span></div></footer>
-<div className="mobile-bar"><a href="tel:+17027882727">Call Dispatch</a><button type="button" onClick={() => openQuote("quote")}>Get a Quote</button></div>
+<RedesignFooter/>
+<RedesignMobile onQuote={()=>openQuote("quote")}/>
 
 <dialog ref={quoteDialog} aria-labelledby="requestTitle">
   <div className="dialog-head"><div><p className="eyebrow blue">SILVER STATE WASTE SOLUTIONS</p><h2 id="requestTitle">{quoteType === "contractor" ? "Request Contractor Pricing" : "Request a Quote"}</h2></div><button type="button" className="close" aria-label="Close quote" onClick={() => quoteDialog.current?.close()}>×</button></div>
