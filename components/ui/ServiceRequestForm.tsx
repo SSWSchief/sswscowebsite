@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 type Availability={delivery20:boolean;delivery40:boolean;serviceRequests:boolean};
 const inputStyle="w-full border border-gray-300 px-3 py-2.5 text-ssws-charcoal bg-white";
-export default function ServiceRequestForm(){
- const [kind,setKind]=useState("delivery"),[date,setDate]=useState(""),[size,setSize]=useState("20 Yard");
+export default function ServiceRequestForm({initialKind="delivery",initialSize="20 Yard"}:{initialKind?:"delivery"|"swap"|"pickup";initialSize?:"20 Yard"|"40 Yard"}){
+ const [kind,setKind]=useState<string>(initialKind),[date,setDate]=useState(""),[size,setSize]=useState<string>(initialSize);
  const [availability,setAvailability]=useState<Availability|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[receipt,setReceipt]=useState("");
  const [checking,setChecking]=useState(false);
  const submission=useRef<{id:string;body:string}|null>(null);
