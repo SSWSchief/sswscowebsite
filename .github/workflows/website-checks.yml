@@ -1,0 +1,17 @@
+name: Website checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node --experimental-strip-types --test tests/service-request.test.mjs
+      - run: npm run lint
+      - run: npm run build
+      - run: npm audit --audit-level=high

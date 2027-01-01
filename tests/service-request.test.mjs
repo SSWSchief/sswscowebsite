@@ -1,0 +1,23 @@
+import { test, beforeEach, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { GET,POST } from "../app/api/service-request/route.ts";
+const token="a".repeat(64);
+const date="2027-01-05";
+const initialFetch=globalThis.fetch;
+const envKeys=["WEBSITE_INTAKE_TOKEN","WEBSITE_INTAKE_ENABLED","VERCEL_ENV"];
+const original=Object.fromEntries(envKeys.map(k=>[k,process.env[k]]));
+let calls=[];
+beforeEach(()=>{
+  process.env.WEBSITE_INTAKE_ENABLED="true";process.env.WEBSITE_INTAKE_TOKEN=token;process.env.VERCEL_ENV="production"; calls=[];
+  globalThis.fetch=async (url,opts)=>{calls.push({url:String(url),opts});return Response.json({delivery20:false,delivery40:true,serviceRequests:true,internal:"secret"})};
+});
+afterEach(()=>{globalThis.fetch=initialFetch;for(const k of envKeys){if(original[k]===undefined)delete process.env[k];else process.env[k]=original[k];}});
+const get=()=>GET(new Request("https://sswsco.com/api/service-request?date="+date));
+const post=(origin="https://sswsco.com")=>POST(new Request("https://sswsco.com/api/service-request",{method:"POST",headers:{origin,"Content-Type":"application/json"},body:JSON.stringify({id:"fixture",name:"Fake"})}));
+test("disabled site never forwards a request",async()=>{process.env.WEBSITE_INTAKE_ENABLED="false";assert.equal((await get()).status,503);assert.equal(calls.length,0)});
+test("preview deployments cannot reach production intake",async()=>{process.env.VERCEL_ENV="preview";assert.equal((await post()).status,503);assert.equal(calls.length,0)});
+test("credential is server-side and response contains only booleans",async()=>{const r=await get();assert.deepEqual(await r.json(),{delivery20:false,delivery40:true,serviceRequests:true});assert.equal(calls[0].opts.headers.Authorization,"Bearer "+token);assert.equal(calls[0].url,"https://app.sswsco.com/api/public-website-requests?date="+date);assert.equal(calls[0].opts.redirect,"error");});
+test("cross-site requests are rejected",async()=>{assert.equal((await post("https://other.example")).status,403);assert.equal(calls.length,0)});
+test("only acknowledged pending receipt is accepted",async()=>{globalThis.fetch=async()=>Response.json({status:"pending",reference:"test-reference",private:"do-not-return"},{status:202});const r=await post();assert.equal(r.status,202);assert.deepEqual(await r.json(),{status:"pending",reference:"test-reference"})});
+test("backend failure and unexpected success both fail closed",async()=>{globalThis.fetch=async()=>Response.json({success:true});assert.equal((await post()).status,503);globalThis.fetch=async()=>{throw Error("internal")};assert.equal((await post()).status,503)});
+test("capacity rejection is not converted to success",async()=>{globalThis.fetch=async()=>Response.json({error:"internal diagnostic"},{status:409});const r=await post();assert.equal(r.status,409);assert.doesNotMatch(await r.text(),/internal diagnostic/)});
