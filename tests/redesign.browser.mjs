@@ -4,6 +4,7 @@ const browser = await chromium.launch({headless:true});
 const base="http://localhost:3000";
 const context=await browser.newContext({viewport:{width:1440,height:1000},serviceWorkers:"block"});
 const page=await context.newPage();
+page.setDefaultTimeout(12000);
 const errors=[];page.on("pageerror",e=>errors.push(e.message));
 let available=true, submitted=[];
 await context.route("**/*",async route=>{
@@ -42,6 +43,7 @@ try{
  await page.keyboard.press("Escape");
  assert.equal(await page.locator(".gallery-dialog").evaluate(el=>el.open),false);
  await page.screenshot({path:"/tmp/ssws-desktop.png",fullPage:true});
+ console.log("Homepage, quote, pricing and gallery passed.");
  for(const [kind,name] of [["delivery","Schedule Delivery"],["swap","Request a Swap"],["pickup","Request Pickup"]]){
   await page.goto(base);
   await page.locator(".quick-actions").getByRole("link",{name:new RegExp(name)}).click();
@@ -56,6 +58,7 @@ try{
   await page.getByRole("button",{name:"Submit request for dispatch review"}).click();
   await page.getByText("Request received",{exact:true}).waitFor();
   assert.equal(submitted.at(-1).kind,kind);
+  console.log("Isolated "+kind+" request passed.");
  }
  available=false;
  await page.goto(base+"/request-service?kind=delivery&size=20");
