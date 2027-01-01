@@ -19,7 +19,7 @@ export default function DumpsterSizesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-ssws-navy py-16">
+      <section className="bg-ssws-navy ssws-inner-hero py-16" style={{"--inner-photo":"url('/images/redesign/40-yard.webp')"} as React.CSSProperties}>
         <div className="mx-auto max-w-7xl px-4">
           <h1 className="font-heading text-5xl font-bold text-white uppercase tracking-tight">
             Dumpster Sizes{" "}
@@ -55,14 +55,14 @@ export default function DumpsterSizesPage() {
                 <div className="relative h-44 border-b border-gray-100 overflow-hidden bg-ssws-navy">
                   {d.id === "20-yard" ? (
                     <Image
-                      src="/images/home-renovation.png"
-                      alt="Home renovation project"
+                      src="/images/redesign/20-yard-side.webp"
+                      alt="Silver State 20-yard roll-off dumpster"
                       fill
                       className="object-cover object-center"
                     />
                   ) : (
                     <Image
-                      src="/images/dumpster-40yard.png"
+                      src="/images/redesign/40-yard.webp"
                       alt="Silver State Waste Solutions 40 yard roll-off dumpster"
                       fill
                       className="object-cover object-center"

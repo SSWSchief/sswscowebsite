@@ -36,7 +36,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
       {/* Header */}
-      <section className="bg-ssws-navy py-12">
+      <section className="bg-ssws-navy ssws-inner-hero py-12" style={{"--inner-photo":"url('/images/redesign/f1-04.webp')"} as React.CSSProperties}>
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-ssws-skyline font-heading font-semibold uppercase tracking-widest text-sm mb-3">
             Contact Us

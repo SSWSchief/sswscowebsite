@@ -42,7 +42,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-ssws-navy py-16">
+      <section className="bg-ssws-navy ssws-inner-hero py-16" style={{"--inner-photo":"url('/images/redesign/truck.webp')"} as React.CSSProperties}>
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-ssws-skyline font-heading font-semibold uppercase tracking-widest text-sm mb-3">
             About Us
@@ -117,7 +117,7 @@ export default function AboutPage() {
               {/* Fleet Photo */}
               <div className="col-span-2 relative h-52 overflow-hidden">
                 <Image
-                  src="/images/construction-site.png"
+                  src="/images/redesign/f1-01.webp"
                   alt="Construction project in the Las Vegas area"
                   fill
                   className="object-cover object-center"
@@ -126,8 +126,8 @@ export default function AboutPage() {
               {/* Job Site Photo */}
               <div className="col-span-2 relative h-52 overflow-hidden">
                 <Image
-                  src="/images/home-renovation.png"
-                  alt="Home renovation project"
+                  src="/images/redesign/20-yard.webp"
+                  alt="Silver State 20-yard roll-off dumpster"
                   fill
                   className="object-cover object-center"
                 />

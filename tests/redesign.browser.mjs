@@ -70,6 +70,11 @@ try{
  for(const path of ["/dumpster-sizes","/residential","/commercial","/about","/contact"]){
   const r=await page.goto(base+path);assert.equal(r.status(),200,path);
   await page.locator("h1").first().waitFor();
+  assert.equal(await page.locator(".ssws-inner .brand").count(),1,path);
+  assert.equal(await page.locator(".ssws-inner .quick-actions a").count(),3,path);
+  assert.equal(await page.locator(".ssws-inner footer").count(),1,path);
+  for(const width of [390,1440]){await page.setViewportSize({width,height:900}); assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"overflow "+path+" "+width);}
+  await page.screenshot({path:"/tmp/ssws-"+path.slice(1)+".png",fullPage:true});
  }
  for(const width of [390,768,1024,1440]){
   await page.setViewportSize({width,height:900});
