@@ -15,7 +15,7 @@ await context.route("**/*",async route=>{
   submitted.push(route.request().postDataJSON());
   return route.fulfill({status:202,json:{status:"pending",reference:"isolated-fixture"}});
  }
- if(url.pathname==="/api/quote"){submitted.push(route.request().postDataJSON());return route.fulfill({json:{success:true}});}
+ if(url.pathname==="/api/quote"){submitted.push(route.request().postDataJSON());return route.fulfill({json:{success:true,reference:"isolated-quote-fixture"}});}
  return route.continue();
 });
 try{

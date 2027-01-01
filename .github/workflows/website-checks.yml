@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: node --experimental-strip-types --test tests/service-request.test.mjs
+      - run: node --experimental-strip-types --test tests/service-request.test.mjs tests/quote-intake.test.mjs
       - run: npm run lint
       - run: npm run build
       - run: npm audit --audit-level=high

@@ -1,7 +1,7 @@
 "use client";
 
 import { DISPATCH } from "@/lib/site";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Send, CheckCircle } from "lucide-react";
 
 interface QuoteFormProps {
@@ -29,6 +29,8 @@ export default function QuoteForm({
   className = "",
 }: QuoteFormProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [reference,setReference]=useState("");
+  const submission=useRef<{id:string;body:string}|null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -40,16 +42,22 @@ export default function QuoteForm({
     const data = Object.fromEntries(new FormData(e.currentTarget));
 
     try {
+      const payload={...data,formType};
+      const body=JSON.stringify(payload);
+      if(submission.current?.body!==body)submission.current={id:crypto.randomUUID(),body};
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, formType }),
+        body: JSON.stringify({...payload,id:submission.current.id}),
       });
 
       if (!res.ok) throw new Error("Submission failed");
+      const saved=await res.json();
+      if(saved.success!==true||typeof saved.reference!=="string")throw new Error("Submission not confirmed");
+      setReference(saved.reference);
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again or contact us by email.");
+      setError("Your quote was not confirmed. Please retry or call dispatch at (702) 788-2727.");
     } finally {
       setLoading(false);
     }
@@ -68,6 +76,7 @@ export default function QuoteForm({
             {DISPATCH.display}
           </a>.
         </p>
+        <p className="text-xs break-all">Request reference: {reference}</p>
       </div>
     );
   }
@@ -104,6 +113,7 @@ export default function QuoteForm({
         </div>
       </div>
 
+      <div><label htmlFor="company" className="block text-xs font-semibold text-ssws-charcoal mb-1">Company / Contractor (optional)</label><input id="company" name="company" maxLength={120} className="w-full border border-gray-300 px-3 py-2.5 text-sm text-ssws-charcoal" placeholder="Company name" /></div>
       {/* Email — always shown */}
       <div>
         <label htmlFor="email" className="block text-xs font-semibold text-ssws-charcoal mb-1">
