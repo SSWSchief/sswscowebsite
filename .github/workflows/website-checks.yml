@@ -5,7 +5,7 @@ on:
     branches: [main]
 jobs:
   website:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -15,3 +15,18 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm audit --audit-level=high
+      - name: Install isolated browser test runner
+        run: |
+          npm install --prefix /tmp/ssws-browser-check playwright@1.56.1
+          /tmp/ssws-browser-check/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser regressions without production access
+        run: |
+          WEBSITE_INTAKE_ENABLED=true VERCEL_ENV=production WEBSITE_INTAKE_TOKEN= npm run start > /tmp/ssws-start.log 2>&1 &
+          for i in {1..45}; do curl -fsS http://localhost:3000/ > /dev/null && break; sleep 1; done
+          node tests/redesign.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: redesign-browser-screenshots
+          path: /tmp/ssws-*.png
+

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
+import SiteChrome from "@/components/layout/SiteChrome";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileStickyBar from "@/components/layout/MobileStickyBar";
@@ -50,10 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${oswald.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col font-body antialiased">
-        <Header />
-        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
-        <Footer />
-        <MobileStickyBar />
+        <SiteChrome header={<Header />} footer={<Footer />} mobile={<MobileStickyBar />}>{children}</SiteChrome>
       </body>
     </html>
   );
